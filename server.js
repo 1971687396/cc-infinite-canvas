@@ -188,8 +188,9 @@ const dreaminaDownloadBase = "https://lf3-static.bytednsdoc.com/obj/eden-cn/psj_
 const dreaminaSkillUrl = `${dreaminaDownloadBase}/SKILL.md`;
 const dreaminaVersionUrl = "https://lf3-static.bytednsdoc.com/obj/eden-cn/psj_hupthlyk/ljhwZthlaukjlkulzlp/version.json";
 const dreaminaWindowsBinaryUrl = `${dreaminaDownloadBase}/dreamina_cli_windows_amd64.exe`;
+// Official Windows amd64 release v1.4.22, verified 2026-11-26.
 const dreaminaWindowsBinarySha256 =
-  process.env.DREAMINA_WINDOWS_SHA256 || "13a817e455179ab994495eedb875cf845348d05f526b21c2ef207e1fc47f6014";
+  process.env.DREAMINA_WINDOWS_SHA256 || "27f92ce763035af10e41b31f4c161e8349d40e5fdaa90c5fa98e7869da5d492d";
 const dreaminaRatios = new Set(["21:9", "16:9", "3:2", "4:3", "1:1", "3:4", "2:3", "9:16"]);
 const dreaminaVideoRatios = new Set(["1:1", "3:4", "16:9", "4:3", "9:16", "21:9"]);
 const dreaminaVideoExtensions = new Set([".mp4", ".mov", ".webm", ".m4v"]);

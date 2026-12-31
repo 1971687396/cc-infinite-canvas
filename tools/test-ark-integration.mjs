@@ -1,12 +1,19 @@
 import assert from "node:assert/strict";
 import http from "node:http";
 import { spawn } from "node:child_process";
-import { rm } from "node:fs/promises";
+import { cp, mkdtemp, readdir, rm } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const testCache = path.join(root, "cache", "ark-smoke-test");
+// Keep the server away from the developer's .env.local and per-model keys.
+const fixtureRoot = await mkdtemp(path.join(root, ".ark-smoke-"));
+const testCache = path.join(fixtureRoot, "cache");
+for (const name of await readdir(root)) {
+  if (/\.js$/.test(name) || name === "package.json" || name === "public") {
+    await cp(path.join(root, name), path.join(fixtureRoot, name), { recursive: true });
+  }
+}
 const pngBase64 = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAusB9Wl2n0sAAAAASUVORK5CYII=";
 const bananaNativePayloads = [];
 const googleBananaNativePayloads = [];
@@ -471,9 +478,9 @@ const connections = {
   "ark-seedance-2.0": arkConnection("video", "mock-seedance", mockPort)
 };
 const child = spawn(process.execPath, ["server.js"], {
-  cwd: root,
+  cwd: fixtureRoot,
   env: {
-    ...process.env,
+    ...Object.fromEntries(Object.entries(process.env).filter(([key]) => !/KEY|TOKEN|SECRET|^CC_CANVAS_/i.test(key))),
     PORT: "0",
     CC_CANVAS_CACHE_DIR: testCache,
     VOLCENGINE_ARK_API_KEY: "smoke-key",
@@ -1759,7 +1766,7 @@ try {
   child.kill();
   await Promise.race([onceExit(child), wait(1500)]);
   await new Promise((resolve) => mock.close(resolve));
-  await rm(testCache, { recursive: true, force: true });
+  await rm(fixtureRoot, { recursive: true, force: true, maxRetries: 5 });
 }
 
 function arkConnection(capability, apiModel, port) {

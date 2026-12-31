@@ -1,5 +1,13 @@
 # 更新日志
 
+## v1.1.15 — 2026-12-31
+
+- 修复 Windows 版画布安装或更新即梦 CLI 时，因旧校验值导致官方 v1.4.22 下载文件被误拒的问题。
+- 保留 SHA-256 完整性检查，新增正常文件通过、损坏文件被拒绝的回归测试。
+- 已安装即梦 CLI v1.4.22 的用户无需重新安装 CLI。本次不变更模型列表。
+
+发布附件：`YunwuImageCanvasSetup.exe`。本次不提供 Android APK。
+
 ## v1.1.14 — 2026-11-17
 
 - 新增并固化模型渠道预设：Grsai GPT Image 2.6/Flare/Sunburst、Google 官方 Nano Banana 2.1、OpenLux Nano Banana 2.1、玲珂 Banana 2.1/官转，以及 OpenLux GPT Image 2.6 Sunburst/Flare、玲珂 TT Image 2.6/官转；全新安装和旧配置升级均可直接选择，各设备 Key 不随安装包分发。

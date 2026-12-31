@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
+import { createHash } from "node:crypto";
+import vm from "node:vm";
 import {
   dreaminaVideoModes,
   dreaminaVideoReferenceLimits,
@@ -39,5 +41,15 @@ assert.match(appSource, /参考音频（最多/u);
 assert.match(appSource, /upscaleImageNode/u);
 assert.match(appSource, /\/api\/dreamina\/upscale/u);
 assert.match(styleSource, /\.video-transition-row/u);
+
+const pinnedHash = serverSource.match(/const dreaminaWindowsBinarySha256\s*=\s*process\.env\.DREAMINA_WINDOWS_SHA256\s*\|\|\s*"([a-f0-9]{64})"/u)?.[1];
+assert.equal(pinnedHash, "27f92ce763035af10e41b31f4c161e8349d40e5fdaa90c5fa98e7869da5d492d");
+const verifyStart = serverSource.indexOf("function verifyExecutableBuffer(");
+const verifyEnd = serverSource.indexOf("\nasync function ensureWindowsUserPath", verifyStart);
+const fixture = Buffer.from("verified installer fixture");
+const verification = vm.createContext({ createHash, dreaminaWindowsBinarySha256: createHash("sha256").update(fixture).digest("hex") });
+vm.runInContext(serverSource.slice(verifyStart, verifyEnd), verification);
+assert.doesNotThrow(() => verification.verifyExecutableBuffer(fixture));
+assert.throws(() => verification.verifyExecutableBuffer(Buffer.from("corrupt installer")), /SHA-256/u);
 
 console.log("Dreamina integration checks passed.");

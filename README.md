@@ -186,6 +186,8 @@ v1.1.14 已将近期新增渠道固化为内置预设，新安装和旧版升级
 
 Dreamina 模型通过本机官方 CLI 调用，不使用 API Key。可以在应用“设置”里直接点击“安装/更新 CLI”和“登录即梦”。Windows 会由应用直接下载官方 `dreamina_cli_windows_amd64.exe` 到 `%USERPROFILE%\bin`，不依赖 PowerShell、Git Bash 或 WSL。其他系统也可以手动执行安装命令：
 
+2026-11-26 核对：官方 `dreamina` 发布版本为 1.4.22，Windows 下载校验已同步；当前 CLI 帮助公开的最新图片/视频模型仍为 Seedream 5.0 Pro 与 Seedance 2.5，未据网页版名称猜测新增 CLI 模型。模型列表继续从本机 CLI 帮助动态读取。
+
 ```bash
 curl -s https://jimeng.jianying.com/cli | bash
 ```
